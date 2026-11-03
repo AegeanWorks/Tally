@@ -3,25 +3,15 @@
   "active_task": {
     "task_id": "tally-audit-waves-v1",
     "last_phase": "in_progress",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1793723477.0967643,
     "owner": "kilo:tally-audit",
     "started_by": "kilo:tally-audit",
-    "continuations": []
+    "continuations": [],
+    "completed_at": 1793723506.417429
   },
   "checkpoints": [
-    {
-      "task_id": "reforge:run-1",
-      "phase": "reforge stage 8",
-      "phase_num": 3,
-      "description": "Reforge stage 8: window 24, 3 commit(s), 9 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793292861.350752,
-      "timestamp_str": "2026-10-29 19:54:21",
-      "agent": "opencode"
-    },
     {
       "task_id": "reforge:run-1",
       "phase": "reforge stage 9",
@@ -253,6 +243,16 @@
       "status": "in_progress",
       "timestamp": 1793723477.0967643,
       "timestamp_str": "2026-11-03 19:31:17",
+      "agent": "kilo:tally-audit"
+    },
+    {
+      "task_id": "tally-audit-waves-v1",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'tally-audit-waves-v1' completed successfully.",
+      "status": "completed",
+      "timestamp": 1793723506.4174306,
+      "timestamp_str": "2026-11-03 19:31:46",
       "agent": "kilo:tally-audit"
     }
   ]
