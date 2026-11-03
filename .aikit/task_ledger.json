@@ -1,39 +1,16 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "tally-legal-cleanup-v1",
-    "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1793294903.5350842,
-    "owner": "opencode:reforge-fixes",
-    "started_by": "opencode:reforge-fixes",
-    "continuations": [],
-    "completed_at": 1793294903.7168884
+    "task_id": "tally-audit-waves-v1",
+    "last_phase": "in_progress",
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1793723477.0967643,
+    "owner": "kilo:tally-audit",
+    "started_by": "kilo:tally-audit",
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "reforge:run-1",
-      "phase": "reforge stage 6",
-      "phase_num": 3,
-      "description": "Reforge stage 6: window 18, 3 commit(s), 4 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793292803.6750195,
-      "timestamp_str": "2026-10-29 19:53:23",
-      "agent": "opencode"
-    },
-    {
-      "task_id": "reforge:run-1",
-      "phase": "reforge stage 7",
-      "phase_num": 3,
-      "description": "Reforge stage 7: window 21, 3 commit(s), 2 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793292828.6526735,
-      "timestamp_str": "2026-10-29 19:53:48",
-      "agent": "opencode"
-    },
     {
       "task_id": "reforge:run-1",
       "phase": "reforge stage 8",
@@ -248,6 +225,35 @@
       "timestamp": 1793294920.6393213,
       "timestamp_str": "2026-10-29 20:28:40",
       "agent": "opencode"
+    },
+    {
+      "task_id": "tally-audit-waves-v1",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/2] Audit waves 0/10/20/30: pin Windows lock-creation race with failing-first test and treat sharing-violation PermissionError as contention",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793723382.9262028,
+      "timestamp_str": "2026-11-03 19:29:42",
+      "agent": "kilo:tally-audit",
+      "impact_assessment": {
+        "why": "Full-gate run reproduced 7/8 lost entry with Could not create tally.json.lock Permission denied; open(x) on Windows can surface sharing violation as PermissionError instead of FileExistsError, and _lock treats it as fatal",
+        "benefits": "Concurrent writers stop losing entries on Windows; genuine permission errors without a lock file still fail fast with the triad",
+        "risks": "contract: lock contention path now also accepts PermissionError when the lock file exists, error message for genuine denial unchanged; dependency: none (stdlib only); concurrency: read-modify-write ordering and stale-lock rules unchanged; state: JSON schema, lock protocol and backup filename unchanged",
+        "mitigation": "Deterministic failing-first test mocks PermissionError on lock creation; existing 8-thread test plus 4/4 project gates before commit; only storage.py and test_storage.py staged"
+      },
+      "plan_digest": "7630a3234162dca80a982e35c0dd87a5b3473bc3e13b0c2008d28160ed92772c"
+    },
+    {
+      "task_id": "tally-audit-waves-v1",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[2/2] Lock race fixed and pinned: _lock retries sharing-violation PermissionError when the lock exists, refuses at once when absent; ADR-006 appended; tests 68/68 and gates 4/4 passed; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793723477.0967643,
+      "timestamp_str": "2026-11-03 19:31:17",
+      "agent": "kilo:tally-audit"
     }
   ]
 }

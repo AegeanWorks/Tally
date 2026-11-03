@@ -9,8 +9,8 @@
 - **Total Python Modules**: `13`
 - **Total Classes**: `13`
 - **Total Top-Level Functions**: `15`
-- **Total Class Methods**: `97`
-- **Total Source Lines**: `1390`
+- **Total Class Methods**: `99`
+- **Total Source Lines**: `1422`
 
 ---
 
@@ -101,7 +101,7 @@
 ### [`tally/storage.py`](tally/storage.py)
 > *Crash-resilient JSON storage for the ledger (PRINCIPLE-013).*
 
-**Size**: `259` lines (`10895` bytes)
+**Size**: `265` lines (`11322` bytes)
 
 **Classes:**
 - `class StateStore` - *The ledger file, its backup and its lock, addressed by one path.*
@@ -233,7 +233,7 @@
 ### [`tests/test_storage.py`](tests/test_storage.py)
 > *Fault-injection tests for the atomic ledger store (PRINCIPLE-013).*
 
-**Size**: `142` lines (`6153` bytes)
+**Size**: `168` lines (`7353` bytes)
 
 **Classes:**
 - `class StoreFaultTests`
@@ -251,5 +251,7 @@
   - Method `.test_backup_failure_is_reported_and_the_write_continues()`
   - Method `.test_unreadable_ledger_without_backup_is_refused()`
   - Method `.test_failed_backup_replace_keeps_the_previous_backup()`
+  - Method `.test_lock_sharing_violation_retries_when_lock_exists()`
+  - Method `.test_lock_permission_error_without_lock_is_refused()`
 
 ---

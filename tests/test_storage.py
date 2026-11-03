@@ -138,5 +138,31 @@ class StoreFaultTests(unittest.TestCase):
         self.assertEqual([expense.id for expense in self.store.read()], [2])
 
 
+    def test_lock_sharing_violation_retries_when_lock_exists(self):
+        self.store.lock_path.write_text("holder", encoding="ascii")
+        real_open = Path.open
+        calls = []
+
+        def fake_open(self_path, *args, **kwargs):
+            if self_path == self.store.lock_path and not calls:
+                calls.append(1)
+                raise PermissionError("sharing violation")
+            return real_open(self_path, *args, **kwargs)
+
+        def release_and_wait(_seconds):
+            self.store.lock_path.unlink(missing_ok=True)
+
+        with mock.patch("pathlib.Path.open", autospec=True, side_effect=fake_open):
+            with mock.patch("tally.storage.time.sleep", side_effect=release_and_wait):
+                self._write([Expense(1, 500, "food", "", "2026-10-18")])
+        self.assertEqual([expense.id for expense in self.store.read()], [1])
+        self.assertFalse(self.store.lock_path.exists())
+
+    def test_lock_permission_error_without_lock_is_refused(self):
+        with mock.patch("pathlib.Path.open", side_effect=PermissionError("denied")):
+            with self.assertRaises(TallyError):
+                self._write([Expense(1, 500, "food", "", "2026-10-18")])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -222,7 +222,13 @@ class StateStore:
                 with self.lock_path.open("x", encoding="ascii") as handle:
                     handle.write(str(os.getpid()))
                 acquired = True
-            except FileExistsError:
+            except (FileExistsError, PermissionError) as exc:
+                if isinstance(exc, PermissionError) and not self.lock_path.exists():
+                    raise TallyError(
+                        f"Could not create {self.lock_path.name}: {exc}",
+                        "every ledger write needs the lock to avoid losing entries.",
+                        "check the folder's permissions, then run the command again.",
+                    ) from exc
                 self._break_stale_lock()
                 if time.monotonic() >= deadline:
                     raise TallyError(

@@ -95,3 +95,19 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 ## License text cleanup (2026-10-29)
 
 - The AL-1.1 texts no longer name GNU AGPL-3.0 inside the earlier-license and compatibility clauses; Section 10.3 still preserves earlier licenses generically. `LICENSE` and `LICENSES/LicenseRef-AL-1.1.txt` remain byte-identical.
+
+### ADR-006: Treat a lock-creation sharing violation as contention
+- **Date**: 2026-11-03
+- **Status**: Accepted
+- **Context**: A full-gate run lost one of eight concurrent entries with
+  `Could not create tally.json.lock: Permission denied`. On Windows, two writers
+  racing to create the advisory `.lock` with `open("x")` can surface the collision
+  as `PermissionError` instead of `FileExistsError`, and `_lock` treated that as a
+  fatal error instead of waiting for the holder.
+- **Decision**: `_lock` retries on `PermissionError` exactly like `FileExistsError`
+  when the lock file exists; when no lock file exists it still fails at once with
+  the Error/Why/Fix triad. The 3-second wait, 30-second stale-lock break, JSON
+  schema and backup protocol are unchanged.
+- **Consequences**: Concurrent writers stop losing entries to a transient sharing
+  violation, while a genuine permission failure (read-only folder, no lock present)
+  keeps its immediate `Could not create` report.

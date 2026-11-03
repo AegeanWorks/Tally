@@ -16,3 +16,6 @@ tally.json.lock
 tally.json.stale_*
 .corrupt_tally.json_*
 .tally.json.tmp_*
+# AIKit transient state
+.aikit/*.log
+node_modules/
