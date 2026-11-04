@@ -99,10 +99,11 @@ class Ledger:
         self,
         from_date: Optional[str] = None,
         to_date: Optional[str] = None,
+        category: Optional[str] = None,
     ) -> Dict[str, int]:
         """Total cents per category, with categories in alphabetical order."""
         totals: Dict[str, int] = {}
-        for expense in self.entries(from_date=from_date, to_date=to_date):
+        for expense in self.entries(category=category, from_date=from_date, to_date=to_date):
             totals[expense.category] = totals.get(expense.category, 0) + expense.amount_cents
         return dict(sorted(totals.items()))
 
@@ -110,6 +111,7 @@ class Ledger:
         self,
         from_date: Optional[str] = None,
         to_date: Optional[str] = None,
+        category: Optional[str] = None,
     ) -> int:
         """Total cents across every category in the given date range."""
-        return sum(self.summary(from_date=from_date, to_date=to_date).values())
+        return sum(self.summary(from_date=from_date, to_date=to_date, category=category).values())

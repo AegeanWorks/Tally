@@ -13,9 +13,11 @@ __pycache__/
 tally.json
 tally.json.bak
 tally.json.lock
+tally.json.lock.stale_*
 tally.json.stale_*
 .corrupt_tally.json_*
 .tally.json.tmp_*
+.tally.json.bak.tmp_*
 # AIKit transient state
 .aikit/*.log
 node_modules/

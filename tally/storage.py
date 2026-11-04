@@ -111,7 +111,17 @@ class StateStore:
                 "the ledger is one JSON object with a version and an expenses list.",
                 f"restore {self.backup_path.name}, or delete the file to start a new ledger.",
             )
-        return [Expense.from_dict(record) for record in records]
+        expenses = [Expense.from_dict(record) for record in records]
+        seen = set()
+        for expense in expenses:
+            if expense.id in seen:
+                raise TallyError(
+                    f"{self.path} holds duplicate expense id #{expense.id}.",
+                    "ids name the entry that `tally list` shows.",
+                    f"restore {self.backup_path.name}, or fix the duplicate id by hand.",
+                )
+            seen.add(expense.id)
+        return expenses
 
     def _save(self, expenses: List[Expense]) -> None:
         """Write the ledger atomically, keeping the previous version as a backup."""

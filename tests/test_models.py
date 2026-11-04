@@ -4,6 +4,7 @@ import unittest
 
 from tally.errors import TallyError
 from tally.models import (
+    Expense,
     format_cents,
     normalize_category,
     normalize_note,
@@ -29,6 +30,11 @@ class AmountTests(unittest.TestCase):
     def test_rejects_fractions_of_a_cent(self):
         with self.assertRaises(TallyError):
             parse_amount("1.005")
+
+    def test_rejects_scientific_notation(self):
+        for text in ("1e3", "1E2", "2e-1"):
+            with self.subTest(text=text), self.assertRaises(TallyError):
+                parse_amount(text)
 
     def test_rejects_garbage(self):
         with self.assertRaises(TallyError):
@@ -125,6 +131,21 @@ class DateRangeTests(unittest.TestCase):
             resolve_date_range(None, "2026-10-31", "2026-10")
         with self.assertRaises(TallyError):
             resolve_date_range("2026-10-01", "2026-10-31", "2026-10")
+
+
+class ExpenseRecordTests(unittest.TestCase):
+    def test_rejects_empty_category_overlong_note_and_bad_date(self):
+        bad_records = [
+            {"id": 1, "amount_cents": 100, "category": "   ", "spent_on": "2026-10-01"},
+            {"id": 1, "amount_cents": 100, "category": "x" * 41, "spent_on": "2026-10-01"},
+            {"id": 1, "amount_cents": 100, "category": "food", "note": "x" * 201,
+             "spent_on": "2026-10-01"},
+            {"id": 1, "amount_cents": 100, "category": "food", "spent_on": "not-a-date"},
+            {"id": 1, "amount_cents": 100, "category": 123, "spent_on": "2026-10-01"},
+        ]
+        for record in bad_records:
+            with self.subTest(record=record), self.assertRaises(TallyError):
+                Expense.from_dict(record)
 
 
 if __name__ == "__main__":

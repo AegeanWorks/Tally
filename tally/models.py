@@ -36,12 +36,19 @@ class Expense:
     def from_dict(cls, data: Dict[str, Any]) -> "Expense":
         """Rebuild an expense, refusing a record that would corrupt totals."""
         try:
+            raw_category = data["category"]
+            raw_note = data.get("note", "")
+            raw_spent_on = data["spent_on"]
+            if not isinstance(raw_category, str) or not isinstance(raw_note, str):
+                raise TypeError("category and note must be strings")
+            if not isinstance(raw_spent_on, str):
+                raise TypeError("spent_on must be an ISO date string")
             expense = cls(
                 id=int(data["id"]),
                 amount_cents=int(data["amount_cents"]),
-                category=str(data["category"]),
-                note=str(data.get("note", "")),
-                spent_on=str(data["spent_on"]),
+                category=raw_category,
+                note=raw_note,
+                spent_on=raw_spent_on,
             )
         except (KeyError, TypeError, ValueError) as exc:
             raise TallyError(
@@ -55,14 +62,41 @@ class Expense:
                 "ids start at 1 and amounts are positive integer cents.",
                 "correct the record, or restore the ledger's .bak file.",
             )
+        if not expense.category.strip() or len(expense.category) > MAX_CATEGORY_CHARS:
+            raise TallyError(
+                f"Expense record #{expense.id} has an invalid category.",
+                "every expense is grouped by category in the summary.",
+                "correct the record, or restore the ledger's .bak file.",
+            )
+        if len(expense.note) > MAX_NOTE_CHARS:
+            raise TallyError(
+                f"Expense record #{expense.id} has an overlong note.",
+                "notes are shown beside each entry and kept short.",
+                "correct the record, or restore the ledger's .bak file.",
+            )
+        try:
+            date.fromisoformat(expense.spent_on)
+        except ValueError as exc:
+            raise TallyError(
+                f"Expense record #{expense.id} has an invalid date.",
+                "dates are stored as ISO-8601 so the ledger sorts correctly.",
+                "correct the record, or restore the ledger's .bak file.",
+            ) from exc
         return expense
 
 
 def parse_amount(text: str) -> int:
     """Convert a decimal amount such as `12.50` to integer cents."""
+    stripped = text.strip() if isinstance(text, str) else text
+    if isinstance(stripped, str) and ("e" in stripped or "E" in stripped):
+        raise TallyError(
+            f"'{text}' is not a valid amount.",
+            "amounts are decimal numbers such as 12.50.",
+            "pass a positive amount with at most two decimal places, e.g. 'tally add 12.50'.",
+        )
     try:
-        value = Decimal(text.strip())
-    except (InvalidOperation, AttributeError) as exc:
+        value = Decimal(stripped)
+    except (InvalidOperation, AttributeError, TypeError) as exc:
         raise TallyError(
             f"'{text}' is not a valid amount.",
             "amounts are decimal numbers such as 12.50.",

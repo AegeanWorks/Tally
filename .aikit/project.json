@@ -9,7 +9,7 @@
   "ui_evidence": [
     "tally/cli.py"
   ],
-  "ui_checked_at": "2026-11-03",
+  "ui_checked_at": "2026-11-05",
   "ui_source": "detected",
   "topics": [
     "aikit",

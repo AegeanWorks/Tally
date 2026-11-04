@@ -205,6 +205,24 @@ class CliTests(unittest.TestCase):
         self.assertIn("Why:", error)
         self.assertIn("Fix:", error)
 
+    def test_summary_filter_by_category(self):
+        self.run_cli("add", "10.00", "--category", "food", "--date", "2026-10-15")
+        self.run_cli("add", "15.00", "--category", "transport", "--date", "2026-10-20")
+        code, output, _ = self.run_cli("summary", "--category", "food")
+        self.assertEqual(code, 0)
+        self.assertIn("food", output)
+        self.assertIn("10.00", output)
+        self.assertNotIn("transport", output)
+
+    def test_summary_filter_by_category_and_month(self):
+        self.run_cli("add", "10.00", "--category", "food", "--date", "2026-09-30")
+        self.run_cli("add", "25.00", "--category", "food", "--date", "2026-10-15")
+        self.run_cli("add", "15.00", "--category", "transport", "--date", "2026-10-20")
+        code, output, _ = self.run_cli("summary", "--category", "food", "--month", "2026-10")
+        self.assertEqual(code, 0)
+        self.assertIn("25.00", output)
+        self.assertNotIn("transport", output)
+
 
 if __name__ == "__main__":
     unittest.main()

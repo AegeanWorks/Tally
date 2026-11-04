@@ -48,6 +48,7 @@ def build_parser() -> argparse.ArgumentParser:
     listing.add_argument("--month", "-m", default=None, help="filter by month (YYYY-MM)")
 
     summary = commands.add_parser("summary", help="show totals per category")
+    summary.add_argument("--category", "-c", default=None, help="only this category")
     summary.add_argument("--from", dest="from_date", default=None, help="start date (YYYY-MM-DD)")
     summary.add_argument("--to", dest="to_date", default=None, help="end date (YYYY-MM-DD)")
     summary.add_argument("--month", "-m", default=None, help="filter by month (YYYY-MM)")
@@ -123,8 +124,9 @@ def run_list(ledger: Ledger, args: argparse.Namespace) -> None:
 
 def run_summary(ledger: Ledger, args: argparse.Namespace) -> None:
     """Print per-category totals and the grand total."""
+    category = normalize_category(args.category) if args.category else None
     from_date, to_date = resolve_date_range(args.from_date, args.to_date, args.month)
-    totals = ledger.summary(from_date=from_date, to_date=to_date)
+    totals = ledger.summary(from_date=from_date, to_date=to_date, category=category)
     if not totals:
         print("No expenses recorded.")
         return

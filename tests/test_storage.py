@@ -3,9 +3,11 @@
 import errno
 import io
 import json
+import os
 import shutil
 import tempfile
 import threading
+import time
 import unittest
 from contextlib import redirect_stderr
 from pathlib import Path
@@ -162,6 +164,25 @@ class StoreFaultTests(unittest.TestCase):
         with mock.patch("pathlib.Path.open", side_effect=PermissionError("denied")):
             with self.assertRaises(TallyError):
                 self._write([Expense(1, 500, "food", "", "2026-10-18")])
+
+    def test_duplicate_ids_are_refused(self):
+        self.path.write_text(
+            json.dumps({"version": 1, "expenses": [
+                {"id": 1, "amount_cents": 500, "category": "food", "note": "", "spent_on": "2026-10-18"},
+                {"id": 1, "amount_cents": 300, "category": "food", "note": "", "spent_on": "2026-10-19"},
+            ]}),
+            encoding="utf-8",
+        )
+        with self.assertRaises(TallyError):
+            self.store.read()
+
+    def test_stale_lock_is_broken(self):
+        self.store.lock_path.write_text("holder", encoding="ascii")
+        old = time.time() - 60.0
+        os.utime(self.store.lock_path, (old, old))
+        self._write([Expense(1, 500, "food", "", "2026-10-18")])
+        self.assertEqual([expense.id for expense in self.store.read()], [1])
+        self.assertFalse(self.store.lock_path.exists())
 
 
 if __name__ == "__main__":

@@ -58,7 +58,7 @@ python -m tally [--db PATH] add AMOUNT [--category NAME] [--note TEXT] [--date Y
 python -m tally [--db PATH] edit ID [--amount AMOUNT] [--category NAME] [--note TEXT] [--date YYYY-MM-DD]
 python -m tally [--db PATH] remove ID
 python -m tally [--db PATH] list [--category NAME] [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--month YYYY-MM]
-python -m tally [--db PATH] summary [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--month YYYY-MM]
+python -m tally [--db PATH] summary [--category NAME] [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--month YYYY-MM]
 ```
 
 ## 📦 What's Inside

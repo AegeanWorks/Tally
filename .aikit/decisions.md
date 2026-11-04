@@ -111,3 +111,30 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Consequences**: Concurrent writers stop losing entries to a transient sharing
   violation, while a genuine permission failure (read-only folder, no lock present)
   keeps its immediate `Could not create` report.
+
+### ADR-007: `summary --category` parity with `list`
+- **Date**: 2026-11-04
+- **Status**: Accepted
+- **Context**: `list` accepted `--category` but `summary` rejected it with exit 2,
+  so a monthly food total required listing then adding by hand. History shows
+  date/month filtering landed for both commands together; category was missed.
+- **Decision**: Add `--category/-c` to `summary`, normalized like `list`, threaded
+  as `Ledger.summary(..., category=None)` and `Ledger.total(..., category=None)`
+  via the existing `entries(category=...)` path. The stored schema is unchanged.
+- **Consequences**: `tally summary --category food --month 2026-10` totals one
+  label for a period. Unfiltered calls return the same totals as before.
+
+### ADR-008: Strict ledger records and plain-decimal amounts
+- **Date**: 2026-11-04
+- **Status**: Accepted
+- **Context**: An audit proved `Expense.from_dict` accepted empty or overlong
+  categories, overlong notes, non-string fields and non-ISO dates (e.g.
+  `spent_on: "not-a-date"` loaded silently and broke chronological sort), plus
+  duplicate ids, while `parse_amount("1e3")` parsed as $1000 via `Decimal`.
+- **Decision**: `from_dict` requires string category/note/spent_on, a non-empty
+  category within 40 chars, a note within 200 chars, and an ISO-8601 date, and
+  `_decode` refuses duplicate ids; `parse_amount` rejects any `e`/`E` exponent
+  with the Error/Why/Fix triad. Bad hand-edits fail at load with a restore hint.
+- **Consequences**: Hand-edited ledgers fail loudly instead of totaling wrongly.
+  All ledgers written by prior releases already satisfy the rules, so no
+  migration is needed.

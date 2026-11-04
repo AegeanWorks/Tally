@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `13`
-- **Total Classes**: `13`
+- **Total Classes**: `14`
 - **Total Top-Level Functions**: `15`
-- **Total Class Methods**: `99`
-- **Total Source Lines**: `1422`
+- **Total Class Methods**: `106`
+- **Total Source Lines**: `1540`
 
 ---
 
@@ -33,7 +33,7 @@
 ### [`tally/cli.py`](tally/cli.py)
 > *Command-line interface: `add`, `list` and `summary` over one ledger file.*
 
-**Size**: `155` lines (`6482` bytes)
+**Size**: `157` lines (`6663` bytes)
 
 **Functions:**
 - `def build_parser()` - *The command grammar; `--db` selects the ledger file for every command.*
@@ -61,7 +61,7 @@
 ### [`tally/ledger.py`](tally/ledger.py)
 > *Expense operations: the one place that assigns ids and computes category totals.*
 
-**Size**: `115` lines (`4658` bytes)
+**Size**: `117` lines (`4776` bytes)
 
 **Classes:**
 - `class Ledger` - *Add and read expenses through a `StateStore`; it owns no storage logic itself.*
@@ -71,15 +71,15 @@
   - Method `.remove(expense_id)` - *Delete one expense and return it.*
   - Method `._missing(expense_id)` - *The triad for an id the ledger does not contain.*
   - Method `.entries(category, from_date, to_date)` - *Every expense, oldest first, optionally narrowed to one category or date range.*
-  - Method `.summary(from_date, to_date)` - *Total cents per category, with categories in alphabetical order.*
-  - Method `.total(from_date, to_date)` - *Total cents across every category in the given date range.*
+  - Method `.summary(from_date, to_date, category)` - *Total cents per category, with categories in alphabetical order.*
+  - Method `.total(from_date, to_date, category)` - *Total cents across every category in the given date range.*
 
 ---
 
 ### [`tally/models.py`](tally/models.py)
 > *Expense value objects and money/date parsing shared by storage and the CLI.*
 
-**Size**: `197` lines (`7560` bytes)
+**Size**: `231` lines (`9340` bytes)
 
 **Classes:**
 - `class Expense` - *One recorded expense; money is integer cents so no float rounding can drift.*
@@ -101,7 +101,7 @@
 ### [`tally/storage.py`](tally/storage.py)
 > *Crash-resilient JSON storage for the ledger (PRINCIPLE-013).*
 
-**Size**: `265` lines (`11322` bytes)
+**Size**: `275` lines (`11759` bytes)
 
 **Classes:**
 - `class StateStore` - *The ledger file, its backup and its lock, addressed by one path.*
@@ -132,7 +132,7 @@
 ### [`tests/test_cli.py`](tests/test_cli.py)
 > *End-to-end tests of the command-line interface through `main`.*
 
-**Size**: `210` lines (`8458` bytes)
+**Size**: `228` lines (`9431` bytes)
 
 **Classes:**
 - `class CliTests`
@@ -157,13 +157,15 @@
   - Method `.test_list_month_conflict_reports_why_and_fix()`
   - Method `.test_summary_start_after_end_reports_why_and_fix()`
   - Method `.test_list_invalid_month_reports_why_and_fix()`
+  - Method `.test_summary_filter_by_category()`
+  - Method `.test_summary_filter_by_category_and_month()`
 
 ---
 
 ### [`tests/test_ledger.py`](tests/test_ledger.py)
 > *Tests for the ledger operations on top of the state store.*
 
-**Size**: `134` lines (`6220` bytes)
+**Size**: `144` lines (`6699` bytes)
 
 **Classes:**
 - `class LedgerTests`
@@ -184,19 +186,21 @@
   - Method `.test_entries_filter_by_date_range()`
   - Method `.test_entries_filter_by_category_and_date_range()`
   - Method `.test_summary_filters_by_date_range()`
+  - Method `.test_summary_filters_by_category()`
 
 ---
 
 ### [`tests/test_models.py`](tests/test_models.py)
 > *Tests for money, date and category parsing.*
 
-**Size**: `131` lines (`4248` bytes)
+**Size**: `152` lines (`5247` bytes)
 
 **Classes:**
 - `class AmountTests`
   - Method `.test_parses_decimal_amounts_to_cents()`
   - Method `.test_rejects_non_positive_amounts()`
   - Method `.test_rejects_fractions_of_a_cent()`
+  - Method `.test_rejects_scientific_notation()`
   - Method `.test_rejects_garbage()`
   - Method `.test_formats_cents_with_two_places()`
 - `class IdTests`
@@ -216,6 +220,8 @@
   - Method `.test_resolve_date_range_from_to()`
   - Method `.test_resolve_date_range_from_after_to()`
   - Method `.test_resolve_date_range_month_conflict()`
+- `class ExpenseRecordTests`
+  - Method `.test_rejects_empty_category_overlong_note_and_bad_date()`
 
 ---
 
@@ -233,7 +239,7 @@
 ### [`tests/test_storage.py`](tests/test_storage.py)
 > *Fault-injection tests for the atomic ledger store (PRINCIPLE-013).*
 
-**Size**: `168` lines (`7353` bytes)
+**Size**: `189` lines (`8239` bytes)
 
 **Classes:**
 - `class StoreFaultTests`
@@ -253,5 +259,7 @@
   - Method `.test_failed_backup_replace_keeps_the_previous_backup()`
   - Method `.test_lock_sharing_violation_retries_when_lock_exists()`
   - Method `.test_lock_permission_error_without_lock_is_refused()`
+  - Method `.test_duplicate_ids_are_refused()`
+  - Method `.test_stale_lock_is_broken()`
 
 ---

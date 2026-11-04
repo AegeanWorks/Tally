@@ -129,6 +129,16 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(october_summary, {"food": 1000, "transport": 500})
         self.assertEqual(self.ledger.total(from_date="2026-10-01", to_date="2026-10-31"), 1500)
 
+    def test_summary_filters_by_category(self):
+        self.ledger.add(1000, "food", "lunch", "2026-10-05")
+        self.ledger.add(500, "transport", "bus", "2026-10-06")
+        self.assertEqual(self.ledger.summary(category="food"), {"food": 1000})
+        self.assertEqual(self.ledger.total(category="food"), 1000)
+        self.assertEqual(
+            self.ledger.summary(from_date="2026-10-01", to_date="2026-10-31", category="food"),
+            {"food": 1000},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
