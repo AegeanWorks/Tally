@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "tally-license-links-v1",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1794679514.4891145,
     "owner": "claude-code:tally-license-links",
     "started_by": "claude-code:tally-license-links",
@@ -14,20 +14,10 @@
         "name": "tally",
         "path": "projects/tally"
       }
-    ]
+    ],
+    "completed_at": 1794679739.0270119
   },
   "checkpoints": [
-    {
-      "task_id": "tally-reforge-fixes-v1",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[2/2] Storage now refuses an unreadable ledger without a backup and replaces .bak atomically; tally.__version__ is 0.2.0; tests 66/66 and gates 4/4 passed; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793293341.0175004,
-      "timestamp_str": "2026-10-29 20:02:21",
-      "agent": "opencode:reforge-fixes"
-    },
     {
       "task_id": "tally-reforge-fixes-v1",
       "phase": "phase 4",
@@ -270,6 +260,22 @@
           "path": "projects/tally"
         }
       ]
+    },
+    {
+      "task_id": "tally-license-links-v1",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'tally-license-links-v1' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794679739.0270164,
+      "timestamp_str": "2026-11-14 21:08:59",
+      "agent": "claude-code:tally-license-links",
+      "delivery": {
+        "roots": [
+          "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\tally"
+        ],
+        "forced": false
+      }
     }
   ]
 }
