@@ -1,47 +1,22 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "tally-audit-waves-v1",
-    "last_phase": "in_progress",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1793723477.0967643,
-    "owner": "kilo:tally-audit",
-    "started_by": "kilo:tally-audit",
+    "task_id": "tally-license-links-v1",
+    "last_phase": "phase 4",
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1794679514.4891145,
+    "owner": "claude-code:tally-license-links",
+    "started_by": "claude-code:tally-license-links",
     "continuations": [],
-    "completed_at": 1793723506.417429
+    "workspaces": [
+      {
+        "name": "tally",
+        "path": "projects/tally"
+      }
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "reforge:run-1",
-      "phase": "reforge stage 9",
-      "phase_num": 3,
-      "description": "Reforge stage 9: window 27, 3 commit(s), 19 file(s) reviewed (unreviewed), 3 finding(s), 0 repaired (reliability=3)",
-      "files_affected": [
-        "tally/storage.py"
-      ],
-      "status": "in_progress",
-      "timestamp": 1793292947.4356093,
-      "timestamp_str": "2026-10-29 19:55:47",
-      "agent": "opencode"
-    },
-    {
-      "task_id": "tally-reforge-fixes-v1",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/2] Fix the two storage durability findings and sync the module version; add failing-first tests for an unreadable ledger, a failed atomic backup, and package metadata",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793293336.8438377,
-      "timestamp_str": "2026-10-29 20:02:16",
-      "agent": "opencode:reforge-fixes",
-      "impact_assessment": {
-        "why": "Reforge review found an unreadable ledger could be overwritten and a backup could be destroyed by a crash, and pyproject 0.2.0 disagrees with tally.__version__ 0.1.0",
-        "benefits": "A read error leaves the ledger and backup intact; a failed backup replace keeps the previous backup; the importable version matches the package metadata",
-        "risks": "contract: storage failure paths change from starting empty to refusing, and .bak gains atomic replacement; dependency: none (stdlib only); concurrency: the lock, read-modify-write order and stale-lock rules are unchanged; state: JSON schema, lock protocol and backup filename are unchanged",
-        "mitigation": "Three failing-first tests pin the new failure paths and the version match; all four project gates run before the commit; the unrelated dirty LICENSE files are not staged"
-      }
-    },
     {
       "task_id": "tally-reforge-fixes-v1",
       "phase": "phase 4",
@@ -254,6 +229,47 @@
       "timestamp": 1793723506.4174306,
       "timestamp_str": "2026-11-03 19:31:46",
       "agent": "kilo:tally-audit"
+    },
+    {
+      "task_id": "tally-license-links-v1",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/2] Resync the three bundled license texts to the canonical Aegean-Licensing sources: AL-1.1 links the CLA and ACL by full URL, CLA names AL-1.1",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794679345.008356,
+      "timestamp_str": "2026-11-14 21:02:25",
+      "agent": "claude-code:tally-license-links",
+      "impact_assessment": {
+        "why": "The canonical AL-1.1/CLA texts were updated in Aegean-Licensing and mirrored into the kit (416197d), leaving the tally copies at the older revision",
+        "benefits": "The published Tally repo cites authoritative license URLs and the CLA grants under AL-1.1, matching the dossier catalogue",
+        "risks": "contract: none (license text only, no code paths); dependency: none; concurrency: none; state: LICENSE and LICENSES/LicenseRef-AL-1.1.txt stay byte-identical",
+        "mitigation": "Byte-identity with the canonical sources was verified by hash; the project check runs before the commit and only the three license files are staged"
+      },
+      "plan_digest": "9c39c457fe50e35fa6e7cf5727a4fbc856c0c2a341f434fa1b64dbb4eb8689ae",
+      "workspaces": [
+        {
+          "name": "tally",
+          "path": "projects/tally"
+        }
+      ]
+    },
+    {
+      "task_id": "tally-license-links-v1",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[2/2] License texts resynced to the canonical Aegean-Licensing sources; codebase map regenerated; tests 2.7s and gates 4/4; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794679514.4891145,
+      "timestamp_str": "2026-11-14 21:05:14",
+      "agent": "claude-code:tally-license-links",
+      "workspaces": [
+        {
+          "name": "tally",
+          "path": "projects/tally"
+        }
+      ]
     }
   ]
 }
