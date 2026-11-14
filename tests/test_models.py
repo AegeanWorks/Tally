@@ -36,6 +36,11 @@ class AmountTests(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(TallyError):
                 parse_amount(text)
 
+    def test_rejects_underscore_literals(self):
+        for text in ("1_000", "12_50"):
+            with self.subTest(text=text), self.assertRaises(TallyError):
+                parse_amount(text)
+
     def test_rejects_garbage(self):
         with self.assertRaises(TallyError):
             parse_amount("twelve")
@@ -141,6 +146,9 @@ class ExpenseRecordTests(unittest.TestCase):
             {"id": 1, "amount_cents": 100, "category": "food", "note": "x" * 201,
              "spent_on": "2026-10-01"},
             {"id": 1, "amount_cents": 100, "category": "food", "spent_on": "not-a-date"},
+            {"id": 1, "amount_cents": 100, "category": "food", "spent_on": "20261101"},
+            {"id": 1, "amount_cents": 100, "category": "food",
+             "spent_on": "2026-11-01T10:30"},
             {"id": 1, "amount_cents": 100, "category": 123, "spent_on": "2026-10-01"},
             {"id": 1, "amount_cents": 100.99, "category": "food", "spent_on": "2026-10-01"},
             {"id": 1, "amount_cents": 100.0, "category": "food", "spent_on": "2026-10-01"},

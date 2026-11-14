@@ -153,3 +153,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Consequences**: Fractional-cent hand edits fail loudly instead of silently
   losing cents. Ledgers written by tally always hold JSON integers, so no
   migration is needed.
+
+### ADR-010: Canonical date strings and plain-decimal amounts only
+- **Date**: 2026-11-14
+- **Status**: Accepted
+- **Context**: Verifying the unpushed delta against real ledgers showed that
+  `date.fromisoformat` (lenient since Python 3.11) accepted hand-edited dates
+  such as `20261101` and `2026-11-01T10:30`, which then missed `--month` string
+  bounds and sorted after every padded date of the same year, and that
+  `parse_amount` still accepted Decimal's underscore literals (`1_000` as
+  $1000), a sibling of the scientific-notation case ADR-008 rejected.
+- **Decision**: `from_dict` requires `spent_on` to equal the canonical
+  `date.fromisoformat(...).isoformat()` form, with its own Error/Why/Fix triad,
+  and `parse_amount` refuses `_` alongside `e`/`E`. The stored schema and the
+  `YYYY-MM-DD` writer path are unchanged.
+- **Consequences**: Only dates the tool itself writes can load, so month
+  filtering and chronological sorting cannot be broken by a hand edit; amounts
+  are plain decimals only. Previously written ledgers all hold canonical dates,
+  so no migration is needed.

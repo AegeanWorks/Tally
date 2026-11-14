@@ -81,20 +81,26 @@ class Expense:
                 "correct the record, or restore the ledger's .bak file.",
             )
         try:
-            date.fromisoformat(expense.spent_on)
+            parsed_date = date.fromisoformat(expense.spent_on)
         except ValueError as exc:
             raise TallyError(
                 f"Expense record #{expense.id} has an invalid date.",
                 "dates are stored as ISO-8601 so the ledger sorts correctly.",
                 "correct the record, or restore the ledger's .bak file.",
             ) from exc
+        if parsed_date.isoformat() != expense.spent_on:
+            raise TallyError(
+                f"Expense record #{expense.id} has a non-canonical date '{expense.spent_on}'.",
+                "dates are stored exactly as YYYY-MM-DD so filtering and sorting stay correct.",
+                "rewrite the date in YYYY-MM-DD, or restore the ledger's .bak file.",
+            )
         return expense
 
 
 def parse_amount(text: str) -> int:
     """Convert a decimal amount such as `12.50` to integer cents."""
     stripped = text.strip() if isinstance(text, str) else text
-    if isinstance(stripped, str) and ("e" in stripped or "E" in stripped):
+    if isinstance(stripped, str) and any(ch in stripped for ch in ("e", "E", "_")):
         raise TallyError(
             f"'{text}' is not a valid amount.",
             "amounts are decimal numbers such as 12.50.",
