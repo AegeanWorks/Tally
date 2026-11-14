@@ -1,44 +1,22 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "tally-strict-int-v1",
+    "task_id": "tally-canonical-forms-v1",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1794681716.11505,
-    "owner": "claude-code:tally-strict-int",
-    "started_by": "claude-code:tally-strict-int",
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1794683204.9920516,
+    "owner": "claude-code:tally-canonical",
+    "started_by": "claude-code:tally-canonical",
     "continuations": [],
     "workspaces": [
       {
         "name": "tally",
         "path": "projects/tally"
       }
-    ],
-    "completed_at": 1794681977.8376489
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "tally-license-refs-v1",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'tally-license-refs-v1' completed successfully.",
-      "status": "completed",
-      "timestamp": 1793293660.3911972,
-      "timestamp_str": "2026-10-29 20:07:40",
-      "agent": "opencode:reforge-fixes"
-    },
-    {
-      "task_id": "reforge:run-3",
-      "phase": "reforge run",
-      "phase_num": 3,
-      "description": "run started (start=2, step=1, stop=2)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793293678.5040514,
-      "timestamp_str": "2026-10-29 20:07:58",
-      "agent": "opencode"
-    },
     {
       "task_id": "reforge:run-3",
       "phase": "reforge stage 1",
@@ -295,6 +273,47 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "tally-canonical-forms-v1",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/2] Verification of the unpushed delta found two strictness gaps: date.fromisoformat accepts compact/datetime hand-edit forms that break month filtering and sorting, and parse_amount accepts Decimal underscore literals like 1_000; fix both with failing-first tests",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794683113.7505083,
+      "timestamp_str": "2026-11-14 22:05:13",
+      "agent": "claude-code:tally-canonical",
+      "impact_assessment": {
+        "why": "ADR-008 aims to refuse hand-edited records that totals or filters would silently mishandle, but date.fromisoformat is lenient (20261101, datetime forms) and Decimal accepts 1_000 as 1000",
+        "benefits": "Ledgers load only the canonical YYYY-MM-DD dates the tool writes, and amounts use plain decimals only, matching ADR-008's stated contract",
+        "risks": "contract: from_dict now rejects non-canonical ISO date strings where it previously accepted some; dependency: none; concurrency: none; state: JSON schema unchanged",
+        "mitigation": "Failing-first tests pin the compact date and underscore amount refusals; well-formed ledgers written by tally are unaffected; gates run before the commit and the previous verified commit stays intact"
+      },
+      "plan_digest": "33a71b9e93e7bdb431ac21db7183366bea1572dd2eaf8191c7c4af2fba9ac6df",
+      "workspaces": [
+        {
+          "name": "tally",
+          "path": "projects/tally"
+        }
+      ]
+    },
+    {
+      "task_id": "tally-canonical-forms-v1",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[2/2] from_dict enforces canonical YYYY-MM-DD dates and parse_amount refuses underscore literals; ADR-010 appended; tests 78/78 and gates 4/4 passed; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794683204.9920516,
+      "timestamp_str": "2026-11-14 22:06:44",
+      "agent": "claude-code:tally-canonical",
+      "workspaces": [
+        {
+          "name": "tally",
+          "path": "projects/tally"
+        }
+      ]
     }
   ]
 }
