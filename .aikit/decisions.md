@@ -138,3 +138,18 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Consequences**: Hand-edited ledgers fail loudly instead of totaling wrongly.
   All ledgers written by prior releases already satisfy the rules, so no
   migration is needed.
+
+### ADR-009: Integer ids and amounts are structure, not coercion
+- **Date**: 2026-11-14
+- **Status**: Accepted
+- **Context**: A Reforge audit of the strict-record wave found that
+  `Expense.from_dict` still coerced `id` and `amount_cents` through `int()`:
+  a hand-edited `amount_cents: 10.99` loaded silently as 10 cents, and a JSON
+  `true` became id 1. ADR-008's goal is refusing records that could corrupt
+  totals, but the new string guards skipped these two fields.
+- **Decision**: `from_dict` requires `id` and `amount_cents` to be JSON
+  integers (bool refused explicitly); a float or boolean raises the existing
+  malformed-record Error/Why/Fix triad. The stored schema is unchanged.
+- **Consequences**: Fractional-cent hand edits fail loudly instead of silently
+  losing cents. Ledgers written by tally always hold JSON integers, so no
+  migration is needed.

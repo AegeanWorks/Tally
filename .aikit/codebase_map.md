@@ -9,8 +9,8 @@
 - **Total Python Modules**: `13`
 - **Total Classes**: `14`
 - **Total Top-Level Functions**: `15`
-- **Total Class Methods**: `106`
-- **Total Source Lines**: `1540`
+- **Total Class Methods**: `108`
+- **Total Source Lines**: `1568`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`13` module(s))
@@ -83,7 +83,7 @@
 ### [`tally/models.py`](tally/models.py)
 > *Expense value objects and money/date parsing shared by storage and the CLI.*
 
-**Size**: `231` lines (`9340` bytes)
+**Size**: `237` lines (`9673` bytes)
 
 **Classes:**
 - `class Expense` - *One recorded expense; money is integer cents so no float rounding can drift.*
@@ -197,7 +197,7 @@
 ### [`tests/test_models.py`](tests/test_models.py)
 > *Tests for money, date and category parsing.*
 
-**Size**: `152` lines (`5247` bytes)
+**Size**: `174` lines (`6518` bytes)
 
 **Classes:**
 - `class AmountTests`
@@ -226,6 +226,8 @@
   - Method `.test_resolve_date_range_month_conflict()`
 - `class ExpenseRecordTests`
   - Method `.test_rejects_empty_category_overlong_note_and_bad_date()`
+  - Method `.test_rejects_non_integer_id_and_amount()`
+  - Method `.test_accepts_well_formed_record()`
 
 ---
 

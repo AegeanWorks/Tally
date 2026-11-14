@@ -142,10 +142,32 @@ class ExpenseRecordTests(unittest.TestCase):
              "spent_on": "2026-10-01"},
             {"id": 1, "amount_cents": 100, "category": "food", "spent_on": "not-a-date"},
             {"id": 1, "amount_cents": 100, "category": 123, "spent_on": "2026-10-01"},
+            {"id": 1, "amount_cents": 100.99, "category": "food", "spent_on": "2026-10-01"},
+            {"id": 1, "amount_cents": 100.0, "category": "food", "spent_on": "2026-10-01"},
+            {"id": True, "amount_cents": 100, "category": "food", "spent_on": "2026-10-01"},
+            {"id": 1, "amount_cents": False, "category": "food", "spent_on": "2026-10-01"},
         ]
         for record in bad_records:
             with self.subTest(record=record), self.assertRaises(TallyError):
                 Expense.from_dict(record)
+
+    def test_rejects_non_integer_id_and_amount(self):
+        bad_records = [
+            {"id": 1, "amount_cents": 100.99, "category": "food", "spent_on": "2026-10-01"},
+            {"id": 1, "amount_cents": 100.0, "category": "food", "spent_on": "2026-10-01"},
+            {"id": True, "amount_cents": 100, "category": "food", "spent_on": "2026-10-01"},
+            {"id": 1, "amount_cents": False, "category": "food", "spent_on": "2026-10-01"},
+        ]
+        for record in bad_records:
+            with self.subTest(record=record), self.assertRaises(TallyError):
+                Expense.from_dict(record)
+
+    def test_accepts_well_formed_record(self):
+        expense = Expense.from_dict(
+            {"id": 2, "amount_cents": 500, "category": "food", "note": "", "spent_on": "2026-10-01"}
+        )
+        self.assertEqual(expense.id, 2)
+        self.assertEqual(expense.amount_cents, 500)
 
 
 if __name__ == "__main__":

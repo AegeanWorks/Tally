@@ -43,9 +43,15 @@ class Expense:
                 raise TypeError("category and note must be strings")
             if not isinstance(raw_spent_on, str):
                 raise TypeError("spent_on must be an ISO date string")
+            raw_id = data["id"]
+            raw_amount = data["amount_cents"]
+            if isinstance(raw_id, bool) or not isinstance(raw_id, int):
+                raise TypeError("id must be an integer")
+            if isinstance(raw_amount, bool) or not isinstance(raw_amount, int):
+                raise TypeError("amount_cents must be integer cents")
             expense = cls(
-                id=int(data["id"]),
-                amount_cents=int(data["amount_cents"]),
+                id=raw_id,
+                amount_cents=raw_amount,
                 category=raw_category,
                 note=raw_note,
                 spent_on=raw_spent_on,
