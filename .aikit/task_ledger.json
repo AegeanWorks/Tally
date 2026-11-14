@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "tally-canonical-forms-v1",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1794683204.9920516,
     "owner": "claude-code:tally-canonical",
     "started_by": "claude-code:tally-canonical",
@@ -14,20 +14,10 @@
         "name": "tally",
         "path": "projects/tally"
       }
-    ]
+    ],
+    "completed_at": 1794683214.2350678
   },
   "checkpoints": [
-    {
-      "task_id": "reforge:run-3",
-      "phase": "reforge stage 1",
-      "phase_num": 3,
-      "description": "Reforge stage 1: window 2, 2 commit(s), 4 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
-      "files_affected": [],
-      "status": "completed",
-      "timestamp": 1793293681.3862371,
-      "timestamp_str": "2026-10-29 20:08:01",
-      "agent": "opencode"
-    },
     {
       "task_id": "tally-legal-cleanup-v1",
       "phase": "phase 2",
@@ -314,6 +304,22 @@
           "path": "projects/tally"
         }
       ]
+    },
+    {
+      "task_id": "tally-canonical-forms-v1",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'tally-canonical-forms-v1' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794683214.2350702,
+      "timestamp_str": "2026-11-14 22:06:54",
+      "agent": "claude-code:tally-canonical",
+      "delivery": {
+        "roots": [
+          "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\tally"
+        ],
+        "forced": false
+      }
     }
   ]
 }
