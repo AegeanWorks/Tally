@@ -1,83 +1,22 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "tally-license-links-v1",
+    "task_id": "tally-strict-int-v1",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1794679514.4891145,
-    "owner": "claude-code:tally-license-links",
-    "started_by": "claude-code:tally-license-links",
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1794681716.11505,
+    "owner": "claude-code:tally-strict-int",
+    "started_by": "claude-code:tally-strict-int",
     "continuations": [],
     "workspaces": [
       {
         "name": "tally",
         "path": "projects/tally"
       }
-    ],
-    "completed_at": 1794679739.0270119
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "tally-reforge-fixes-v1",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[2/2] README tree now lists tests/test_package.py after the new test became tracked; tests 66/66 and gates 4/4 passed; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793293436.585679,
-      "timestamp_str": "2026-10-29 20:03:56",
-      "agent": "opencode:reforge-fixes"
-    },
-    {
-      "task_id": "reforge:run-2",
-      "phase": "reforge run",
-      "phase_num": 3,
-      "description": "run started (start=2, step=1, stop=2)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793293486.4666016,
-      "timestamp_str": "2026-10-29 20:04:46",
-      "agent": "opencode"
-    },
-    {
-      "task_id": "reforge:run-2",
-      "phase": "reforge stage 1",
-      "phase_num": 3,
-      "description": "Reforge stage 1: window 2, 2 commit(s), 7 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
-      "files_affected": [],
-      "status": "completed",
-      "timestamp": 1793293492.2072413,
-      "timestamp_str": "2026-10-29 20:04:52",
-      "agent": "opencode"
-    },
-    {
-      "task_id": "tally-reforge-fixes-v1",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'tally-reforge-fixes-v1' completed successfully.",
-      "status": "completed",
-      "timestamp": 1793293551.616927,
-      "timestamp_str": "2026-10-29 20:05:51",
-      "agent": "opencode:reforge-fixes"
-    },
-    {
-      "task_id": "tally-license-refs-v1",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/1] Ship the referenced ACL-1.0 and AegeanWorks Contributor License Agreement under LICENSES/ and point both AL-1.1 texts at the shipped files",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793293640.2913353,
-      "timestamp_str": "2026-10-29 20:07:20",
-      "agent": "opencode:reforge-fixes",
-      "impact_assessment": {
-        "why": "The AL-1.1 license text referenced licenses/CONTRIBUTING_CLA.md and licenses/ACL-1.0.md, but neither file existed in the repository, so readers could not follow the contribution or commercial terms",
-        "benefits": "The license is self-contained offline, the two references resolve with the repository's uppercase LICENSES/ convention, and the duplicate AL-1.1 text stays identical",
-        "risks": "contract: documentation and legal text only, no code or schema change; dependency: none; concurrency: none; state: no migration",
-        "mitigation": "Copy the canonical texts from projects/aegean-licensing, change only the two relative paths in each AL-1.1 copy, and run all four project gates before the commit; unrelated in-flight LICENSE edits stay unstaged"
-      }
-    },
     {
       "task_id": "tally-license-refs-v1",
       "phase": "phase 4",
@@ -276,6 +215,80 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "reforge:run-5",
+      "phase": "reforge run",
+      "phase_num": 3,
+      "description": "run started (start=4, step=1, stop=4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794680023.926739,
+      "timestamp_str": "2026-11-14 21:13:43",
+      "agent": "unidentified"
+    },
+    {
+      "task_id": "reforge:run-5",
+      "phase": "reforge stage 1",
+      "phase_num": 3,
+      "description": "Reforge stage 1: window 4, 4 commit(s), 17 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, empty \u2014 nothing to commit",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794680029.192677,
+      "timestamp_str": "2026-11-14 21:13:49",
+      "agent": "unidentified"
+    },
+    {
+      "task_id": "reforge:run-5",
+      "phase": "reforge stage 1",
+      "phase_num": 3,
+      "description": "Reforge stage 1: stage 1 host review reviewed; run completed; coverage 40/40",
+      "files_affected": [],
+      "status": "completed",
+      "timestamp": 1794680899.723177,
+      "timestamp_str": "2026-11-14 21:28:19",
+      "agent": "unidentified"
+    },
+    {
+      "task_id": "tally-strict-int-v1",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/2] Reforge run-5 finding: make from_dict refuse non-integer id and amount_cents with a failing-first test",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794680984.7211525,
+      "timestamp_str": "2026-11-14 21:29:44",
+      "agent": "claude-code:tally-strict-int",
+      "impact_assessment": {
+        "why": "Reforge run-5 accepted an improvement finding: from_dict coerces id/amount through int(), so a hand-edited 10.99 silently becomes 10 cents and a JSON true becomes id 1",
+        "benefits": "Hand-edited ledgers with fractional or boolean ids/amounts fail loudly instead of silently corrupting totals; completes ADR-008's strict-record contract",
+        "risks": "contract: from_dict now refuses float/bool id and amount_cents where int() previously coerced them; dependency: none (stdlib only); concurrency: none; state: JSON schema unchanged, only validation tightens",
+        "mitigation": "Failing-first test pins float and bool refusal; well-formed ledgers written by tally emit JSON integers and are unaffected; all gates run before the commit"
+      },
+      "plan_digest": "f805ccc9a3eb828b29ed42ded1e87e4fa7d59eb6d59e8e7c2dad35b770c79a53",
+      "workspaces": [
+        {
+          "name": "tally",
+          "path": "projects/tally"
+        }
+      ]
+    },
+    {
+      "task_id": "tally-strict-int-v1",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[2/2] from_dict refuses non-integer ids and amounts; ADR-009 appended; tests 77/77 and gates 4/4 passed; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794681716.11505,
+      "timestamp_str": "2026-11-14 21:41:56",
+      "agent": "claude-code:tally-strict-int",
+      "workspaces": [
+        {
+          "name": "tally",
+          "path": "projects/tally"
+        }
+      ]
     }
   ]
 }

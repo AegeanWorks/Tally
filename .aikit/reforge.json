@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "next_run_id": 5,
+  "next_run_id": 6,
   "active_run": null,
-  "last_run": "run-4",
+  "last_run": "run-5",
   "runs": [
     {
       "id": "run-1",
@@ -1493,92 +1493,490 @@
           "dirty_targets": []
         }
       ]
+    },
+    {
+      "id": "run-5",
+      "start": 4,
+      "step": 1,
+      "stop": 4,
+      "stage": 1,
+      "window": 4,
+      "audited_commits": [
+        "b594ef2ab4f1a09b85cdd703629fc89af966b184",
+        "f4426c0cd0952c55e958d055bf7d3001b2fe944f",
+        "b596b8273a0362968b7eec6f4fff1afbc94bfba5",
+        "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb"
+      ],
+      "status": "completed",
+      "created": "2026-11-14T21:13:43",
+      "updated": "2026-11-14T21:28:19",
+      "last_audit": {
+        "run": "run-5",
+        "stage": 1,
+        "window": 4,
+        "commits": [
+          "b594ef2ab4f1a09b85cdd703629fc89af966b184",
+          "f4426c0cd0952c55e958d055bf7d3001b2fe944f",
+          "b596b8273a0362968b7eec6f4fff1afbc94bfba5",
+          "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb"
+        ],
+        "new_commits": [
+          "b594ef2ab4f1a09b85cdd703629fc89af966b184",
+          "f4426c0cd0952c55e958d055bf7d3001b2fe944f",
+          "b596b8273a0362968b7eec6f4fff1afbc94bfba5",
+          "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb"
+        ],
+        "prior_commits": [],
+        "findings": [
+          {
+            "code": "review-int-coercion-silent-truncation",
+            "category": "improvement",
+            "severity": "low",
+            "path": "tally/models.py",
+            "line": 48,
+            "message": "from_dict still coerces id and amount via int(), so a hand-edited float amount such as 10.99 is silently truncated to 10 cents and a JSON true becomes id 1; ADR-008's stated goal is refusing records that would corrupt totals, and the new isinstance guards cover only category/note/spent_on.",
+            "evidence": "amount_cents=int(data[\"amount_cents\"]),",
+            "commit": "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb",
+            "hunk": "7238c3fa5ac2:tally/models.py#1",
+            "symbol": "",
+            "introduced": true,
+            "reproducible": false,
+            "fixable": false,
+            "interaction": "",
+            "repaired": false,
+            "source": "review",
+            "patch_old": "",
+            "patch_new": ""
+          }
+        ],
+        "repairs": [],
+        "counts": {
+          "improvement": 1
+        },
+        "reviewed": 17,
+        "review": {
+          "status": "reviewed",
+          "rejected": [],
+          "files": [
+            ".aikit/codebase_map.md",
+            ".aikit/decisions.md",
+            ".aikit/project.json",
+            ".aikit/task_ledger_archive.jsonl",
+            ".gitignore",
+            "LICENSE",
+            "LICENSES/CONTRIBUTING_CLA.md",
+            "LICENSES/LicenseRef-AL-1.1.txt",
+            "README.md",
+            "tally/cli.py",
+            "tally/ledger.py",
+            "tally/models.py",
+            "tally/storage.py",
+            "tests/test_cli.py",
+            "tests/test_ledger.py",
+            "tests/test_models.py",
+            "tests/test_storage.py"
+          ],
+          "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\tally\\.aikit\\reforge.reviews\\stage-run-5-1-b594ef2ab4f1.md",
+          "redacted": 0,
+          "reason": "",
+          "method": "host",
+          "coverage": {
+            "reported": 40,
+            "total": 40,
+            "missing": [],
+            "unknown": [],
+            "invalid": []
+          },
+          "findings": [
+            {
+              "code": "review-int-coercion-silent-truncation",
+              "category": "improvement",
+              "severity": "low",
+              "path": "tally/models.py",
+              "line": 48,
+              "message": "from_dict still coerces id and amount via int(), so a hand-edited float amount such as 10.99 is silently truncated to 10 cents and a JSON true becomes id 1; ADR-008's stated goal is refusing records that would corrupt totals, and the new isinstance guards cover only category/note/spent_on.",
+              "evidence": "amount_cents=int(data[\"amount_cents\"]),",
+              "commit": "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb",
+              "hunk": "7238c3fa5ac2:tally/models.py#1",
+              "symbol": "",
+              "introduced": true,
+              "reproducible": false,
+              "fixable": false,
+              "interaction": "",
+              "repaired": false,
+              "source": "review",
+              "patch_old": "",
+              "patch_new": ""
+            }
+          ]
+        },
+        "skipped": [],
+        "tests": {},
+        "gates": {},
+        "delivery": {
+          "commit": "",
+          "short": "",
+          "pushed": false,
+          "push_error": null,
+          "empty": true,
+          "timestamp": "2026-11-14T21:13:49"
+        },
+        "timestamp": "2026-11-14T21:13:49",
+        "dirty_targets": []
+      },
+      "history": [
+        {
+          "run": "run-5",
+          "stage": 1,
+          "window": 4,
+          "commits": [
+            "b594ef2ab4f1a09b85cdd703629fc89af966b184",
+            "f4426c0cd0952c55e958d055bf7d3001b2fe944f",
+            "b596b8273a0362968b7eec6f4fff1afbc94bfba5",
+            "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb"
+          ],
+          "new_commits": [
+            "b594ef2ab4f1a09b85cdd703629fc89af966b184",
+            "f4426c0cd0952c55e958d055bf7d3001b2fe944f",
+            "b596b8273a0362968b7eec6f4fff1afbc94bfba5",
+            "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb"
+          ],
+          "prior_commits": [],
+          "findings": [
+            {
+              "code": "review-int-coercion-silent-truncation",
+              "category": "improvement",
+              "severity": "low",
+              "path": "tally/models.py",
+              "line": 48,
+              "message": "from_dict still coerces id and amount via int(), so a hand-edited float amount such as 10.99 is silently truncated to 10 cents and a JSON true becomes id 1; ADR-008's stated goal is refusing records that would corrupt totals, and the new isinstance guards cover only category/note/spent_on.",
+              "evidence": "amount_cents=int(data[\"amount_cents\"]),",
+              "commit": "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb",
+              "hunk": "7238c3fa5ac2:tally/models.py#1",
+              "symbol": "",
+              "introduced": true,
+              "reproducible": false,
+              "fixable": false,
+              "interaction": "",
+              "repaired": false,
+              "source": "review",
+              "patch_old": "",
+              "patch_new": ""
+            }
+          ],
+          "repairs": [],
+          "counts": {
+            "improvement": 1
+          },
+          "reviewed": 17,
+          "review": {
+            "status": "reviewed",
+            "rejected": [],
+            "files": [
+              ".aikit/codebase_map.md",
+              ".aikit/decisions.md",
+              ".aikit/project.json",
+              ".aikit/task_ledger_archive.jsonl",
+              ".gitignore",
+              "LICENSE",
+              "LICENSES/CONTRIBUTING_CLA.md",
+              "LICENSES/LicenseRef-AL-1.1.txt",
+              "README.md",
+              "tally/cli.py",
+              "tally/ledger.py",
+              "tally/models.py",
+              "tally/storage.py",
+              "tests/test_cli.py",
+              "tests/test_ledger.py",
+              "tests/test_models.py",
+              "tests/test_storage.py"
+            ],
+            "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\tally\\.aikit\\reforge.reviews\\stage-run-5-1-b594ef2ab4f1.md",
+            "redacted": 0,
+            "reason": "",
+            "method": "host",
+            "coverage": {
+              "reported": 40,
+              "total": 40,
+              "missing": [],
+              "unknown": [],
+              "invalid": []
+            },
+            "findings": [
+              {
+                "code": "review-int-coercion-silent-truncation",
+                "category": "improvement",
+                "severity": "low",
+                "path": "tally/models.py",
+                "line": 48,
+                "message": "from_dict still coerces id and amount via int(), so a hand-edited float amount such as 10.99 is silently truncated to 10 cents and a JSON true becomes id 1; ADR-008's stated goal is refusing records that would corrupt totals, and the new isinstance guards cover only category/note/spent_on.",
+                "evidence": "amount_cents=int(data[\"amount_cents\"]),",
+                "commit": "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb",
+                "hunk": "7238c3fa5ac2:tally/models.py#1",
+                "symbol": "",
+                "introduced": true,
+                "reproducible": false,
+                "fixable": false,
+                "interaction": "",
+                "repaired": false,
+                "source": "review",
+                "patch_old": "",
+                "patch_new": ""
+              }
+            ]
+          },
+          "skipped": [],
+          "tests": {},
+          "gates": {},
+          "delivery": {
+            "commit": "",
+            "short": "",
+            "pushed": false,
+            "push_error": null,
+            "empty": true,
+            "timestamp": "2026-11-14T21:13:49"
+          },
+          "timestamp": "2026-11-14T21:13:49",
+          "dirty_targets": []
+        }
+      ]
     }
   ],
   "stage": 1,
-  "window": 3,
+  "window": 4,
   "audited_commits": [
-    "54690b3b7cb3ce787384bb3eb9a2f1636931186f",
-    "8e0b7e8289556295a0adab3686937489458f7065",
-    "0bce7b785d8ebfe2a23eeba11816b0338ed5757d"
+    "b594ef2ab4f1a09b85cdd703629fc89af966b184",
+    "f4426c0cd0952c55e958d055bf7d3001b2fe944f",
+    "b596b8273a0362968b7eec6f4fff1afbc94bfba5",
+    "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb"
   ],
   "last_audit": {
-    "run": "run-4",
+    "run": "run-5",
     "stage": 1,
-    "window": 3,
+    "window": 4,
     "commits": [
-      "54690b3b7cb3ce787384bb3eb9a2f1636931186f",
-      "8e0b7e8289556295a0adab3686937489458f7065",
-      "0bce7b785d8ebfe2a23eeba11816b0338ed5757d"
+      "b594ef2ab4f1a09b85cdd703629fc89af966b184",
+      "f4426c0cd0952c55e958d055bf7d3001b2fe944f",
+      "b596b8273a0362968b7eec6f4fff1afbc94bfba5",
+      "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb"
     ],
     "new_commits": [
-      "54690b3b7cb3ce787384bb3eb9a2f1636931186f",
-      "8e0b7e8289556295a0adab3686937489458f7065",
-      "0bce7b785d8ebfe2a23eeba11816b0338ed5757d"
+      "b594ef2ab4f1a09b85cdd703629fc89af966b184",
+      "f4426c0cd0952c55e958d055bf7d3001b2fe944f",
+      "b596b8273a0362968b7eec6f4fff1afbc94bfba5",
+      "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb"
     ],
     "prior_commits": [],
-    "findings": [],
+    "findings": [
+      {
+        "code": "review-int-coercion-silent-truncation",
+        "category": "improvement",
+        "severity": "low",
+        "path": "tally/models.py",
+        "line": 48,
+        "message": "from_dict still coerces id and amount via int(), so a hand-edited float amount such as 10.99 is silently truncated to 10 cents and a JSON true becomes id 1; ADR-008's stated goal is refusing records that would corrupt totals, and the new isinstance guards cover only category/note/spent_on.",
+        "evidence": "amount_cents=int(data[\"amount_cents\"]),",
+        "commit": "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb",
+        "hunk": "7238c3fa5ac2:tally/models.py#1",
+        "symbol": "",
+        "introduced": true,
+        "reproducible": false,
+        "fixable": false,
+        "interaction": "",
+        "repaired": false,
+        "source": "review",
+        "patch_old": "",
+        "patch_new": ""
+      }
+    ],
     "repairs": [],
-    "counts": {},
-    "reviewed": 4,
+    "counts": {
+      "improvement": 1
+    },
+    "reviewed": 17,
     "review": {
-      "status": "unreviewed",
+      "status": "reviewed",
       "rejected": [],
       "files": [
+        ".aikit/codebase_map.md",
         ".aikit/decisions.md",
+        ".aikit/project.json",
+        ".aikit/task_ledger_archive.jsonl",
         ".gitignore",
         "LICENSE",
-        "LICENSES/LicenseRef-AL-1.1.txt"
+        "LICENSES/CONTRIBUTING_CLA.md",
+        "LICENSES/LicenseRef-AL-1.1.txt",
+        "README.md",
+        "tally/cli.py",
+        "tally/ledger.py",
+        "tally/models.py",
+        "tally/storage.py",
+        "tests/test_cli.py",
+        "tests/test_ledger.py",
+        "tests/test_models.py",
+        "tests/test_storage.py"
       ],
-      "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\tally\\.aikit\\reforge.reviews\\stage-run-4-1-54690b3b7cb3.md",
+      "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\tally\\.aikit\\reforge.reviews\\stage-run-5-1-b594ef2ab4f1.md",
       "redacted": 0,
-      "reason": "awaiting the reviewer's findings",
-      "findings": []
+      "reason": "",
+      "method": "host",
+      "coverage": {
+        "reported": 40,
+        "total": 40,
+        "missing": [],
+        "unknown": [],
+        "invalid": []
+      },
+      "findings": [
+        {
+          "code": "review-int-coercion-silent-truncation",
+          "category": "improvement",
+          "severity": "low",
+          "path": "tally/models.py",
+          "line": 48,
+          "message": "from_dict still coerces id and amount via int(), so a hand-edited float amount such as 10.99 is silently truncated to 10 cents and a JSON true becomes id 1; ADR-008's stated goal is refusing records that would corrupt totals, and the new isinstance guards cover only category/note/spent_on.",
+          "evidence": "amount_cents=int(data[\"amount_cents\"]),",
+          "commit": "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb",
+          "hunk": "7238c3fa5ac2:tally/models.py#1",
+          "symbol": "",
+          "introduced": true,
+          "reproducible": false,
+          "fixable": false,
+          "interaction": "",
+          "repaired": false,
+          "source": "review",
+          "patch_old": "",
+          "patch_new": ""
+        }
+      ]
     },
     "skipped": [],
     "tests": {},
     "gates": {},
-    "timestamp": "2026-10-29T20:28:40",
+    "delivery": {
+      "commit": "",
+      "short": "",
+      "pushed": false,
+      "push_error": null,
+      "empty": true,
+      "timestamp": "2026-11-14T21:13:49"
+    },
+    "timestamp": "2026-11-14T21:13:49",
     "dirty_targets": []
   },
   "history": [
     {
-      "run": "run-4",
+      "run": "run-5",
       "stage": 1,
-      "window": 3,
+      "window": 4,
       "commits": [
-        "54690b3b7cb3ce787384bb3eb9a2f1636931186f",
-        "8e0b7e8289556295a0adab3686937489458f7065",
-        "0bce7b785d8ebfe2a23eeba11816b0338ed5757d"
+        "b594ef2ab4f1a09b85cdd703629fc89af966b184",
+        "f4426c0cd0952c55e958d055bf7d3001b2fe944f",
+        "b596b8273a0362968b7eec6f4fff1afbc94bfba5",
+        "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb"
       ],
       "new_commits": [
-        "54690b3b7cb3ce787384bb3eb9a2f1636931186f",
-        "8e0b7e8289556295a0adab3686937489458f7065",
-        "0bce7b785d8ebfe2a23eeba11816b0338ed5757d"
+        "b594ef2ab4f1a09b85cdd703629fc89af966b184",
+        "f4426c0cd0952c55e958d055bf7d3001b2fe944f",
+        "b596b8273a0362968b7eec6f4fff1afbc94bfba5",
+        "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb"
       ],
       "prior_commits": [],
-      "findings": [],
+      "findings": [
+        {
+          "code": "review-int-coercion-silent-truncation",
+          "category": "improvement",
+          "severity": "low",
+          "path": "tally/models.py",
+          "line": 48,
+          "message": "from_dict still coerces id and amount via int(), so a hand-edited float amount such as 10.99 is silently truncated to 10 cents and a JSON true becomes id 1; ADR-008's stated goal is refusing records that would corrupt totals, and the new isinstance guards cover only category/note/spent_on.",
+          "evidence": "amount_cents=int(data[\"amount_cents\"]),",
+          "commit": "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb",
+          "hunk": "7238c3fa5ac2:tally/models.py#1",
+          "symbol": "",
+          "introduced": true,
+          "reproducible": false,
+          "fixable": false,
+          "interaction": "",
+          "repaired": false,
+          "source": "review",
+          "patch_old": "",
+          "patch_new": ""
+        }
+      ],
       "repairs": [],
-      "counts": {},
-      "reviewed": 4,
+      "counts": {
+        "improvement": 1
+      },
+      "reviewed": 17,
       "review": {
-        "status": "unreviewed",
+        "status": "reviewed",
         "rejected": [],
         "files": [
+          ".aikit/codebase_map.md",
           ".aikit/decisions.md",
+          ".aikit/project.json",
+          ".aikit/task_ledger_archive.jsonl",
           ".gitignore",
           "LICENSE",
-          "LICENSES/LicenseRef-AL-1.1.txt"
+          "LICENSES/CONTRIBUTING_CLA.md",
+          "LICENSES/LicenseRef-AL-1.1.txt",
+          "README.md",
+          "tally/cli.py",
+          "tally/ledger.py",
+          "tally/models.py",
+          "tally/storage.py",
+          "tests/test_cli.py",
+          "tests/test_ledger.py",
+          "tests/test_models.py",
+          "tests/test_storage.py"
         ],
-        "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\tally\\.aikit\\reforge.reviews\\stage-run-4-1-54690b3b7cb3.md",
+        "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\tally\\.aikit\\reforge.reviews\\stage-run-5-1-b594ef2ab4f1.md",
         "redacted": 0,
-        "reason": "awaiting the reviewer's findings",
-        "findings": []
+        "reason": "",
+        "method": "host",
+        "coverage": {
+          "reported": 40,
+          "total": 40,
+          "missing": [],
+          "unknown": [],
+          "invalid": []
+        },
+        "findings": [
+          {
+            "code": "review-int-coercion-silent-truncation",
+            "category": "improvement",
+            "severity": "low",
+            "path": "tally/models.py",
+            "line": 48,
+            "message": "from_dict still coerces id and amount via int(), so a hand-edited float amount such as 10.99 is silently truncated to 10 cents and a JSON true becomes id 1; ADR-008's stated goal is refusing records that would corrupt totals, and the new isinstance guards cover only category/note/spent_on.",
+            "evidence": "amount_cents=int(data[\"amount_cents\"]),",
+            "commit": "7238c3fa5ac22eaad368588344fd3a5c2bb55dfb",
+            "hunk": "7238c3fa5ac2:tally/models.py#1",
+            "symbol": "",
+            "introduced": true,
+            "reproducible": false,
+            "fixable": false,
+            "interaction": "",
+            "repaired": false,
+            "source": "review",
+            "patch_old": "",
+            "patch_new": ""
+          }
+        ]
       },
       "skipped": [],
       "tests": {},
       "gates": {},
-      "timestamp": "2026-10-29T20:28:40",
+      "delivery": {
+        "commit": "",
+        "short": "",
+        "pushed": false,
+        "push_error": null,
+        "empty": true,
+        "timestamp": "2026-11-14T21:13:49"
+      },
+      "timestamp": "2026-11-14T21:13:49",
       "dirty_targets": []
     }
   ]
