@@ -9,7 +9,7 @@
 A dependency-free, local-first expense ledger for the terminal. Record what you spend, list it,
 and see where the money went. Everything stays in one readable JSON file on your machine.
 
-> **Archived**: Retired by AegeanWorks; development ended after the 0.2.0 line and the repository is kept read-only for reference. (archived 2026-11-14). This project is read-only; its GitHub repository is archived.
+> **Archived**: Retired by AegeanWorks; development ended after the 0.2.0 line and the repository is kept read-only for reference (archived 2026-11-14). This project is read-only; its GitHub repository is archived.
 
 ## ⚡ 30-Second Cold-Start Quick Reference
 

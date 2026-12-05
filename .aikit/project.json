@@ -65,5 +65,11 @@
     "source-available",
     "aegean-license",
     "commercial-license"
-  ]
+  ],
+  "archived": true,
+  "archived_at": "2026-11-14",
+  "archive_reason": "Retired by AegeanWorks; development ended after the 0.2.0 line and the repository is kept read-only for reference",
+  "archive_repo": "AegeanWorks/Tally",
+  "archive_description": "[ARCHIVED] A dependency-free, local-first expense ledger for the terminal. Record what you spend, list it, and see where the money went. Everything stays in one readable JSON file on your machine.",
+  "archive_origin": "projects/Tally"
 }
